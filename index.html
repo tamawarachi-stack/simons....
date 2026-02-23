@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NELLA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        body { background-color: #000; color: #fff; font-family: sans-serif; }
+        .swiper { width: 100%; height: 400px; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+        input { background: #1a1a1a; border: 1px solid #333; color: white; }
+        .nav-btn { cursor: pointer; transition: 0.3s; }
+        .nav-btn:hover { color: #888; }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="flex flex-col items-center justify-center h-screen px-10">
+        <h1 class="text-6xl font-bold mb-10 tracking-widest">NELLA</h1>
+        <input type="text" placeholder="Username" class="w-full p-3 mb-4 rounded">
+        <input type="password" placeholder="Password" class="w-full p-3 mb-6 rounded">
+        <button onclick="showPage('feed-page')" class="w-full bg-white text-black font-bold py-3 rounded hover:bg-gray-200">LOGIN</button>
+    </div>
+
+    <div id="feed-page" class="hidden pb-20">
+        <header class="p-4 border-b border-gray-800 flex justify-between items-center sticky top-0 bg-black z-50">
+            <h2 class="text-2xl font-bold italic">NELLA</h2>
+            <div class="flex gap-4">
+                <span onclick="showPage('chat-page')" class="nav-btn">✉️</span>
+            </div>
+        </header>
+
+        <div class="post border-b border-gray-900 mb-4">
+            <div class="p-3 flex items-center gap-2">
+                <div class="w-8 h-8 bg-gray-700 rounded-full"></div>
+                <span class="font-bold text-sm">User_Example</span>
+            </div>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&w=800&q=80"></div>
+                    <div class="swiper-slide"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+            <div class="p-3">
+                <p class="text-sm"><span class="font-bold">User_Example</span> Minimal Vibes.. #NELLA</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-page" class="hidden h-screen flex flex-col">
+        <header class="p-4 border-b border-gray-800 flex items-center gap-4">
+            <span onclick="showPage('feed-page')" class="nav-btn text-2xl">←</span>
+            <h2 class="text-xl font-bold">Messages</h2>
+        </header>
+        <div class="flex-1 p-4 overflow-y-auto italic text-gray-500 text-center mt-10">
+            ไม่มีข้อความใหม่
+        </div>
+    </div>
+
+    <nav id="main-nav" class="hidden fixed bottom-0 w-full bg-black border-t border-gray-800 flex justify-around p-4 z-50">
+        <span onclick="showPage('feed-page')" class="nav-btn text-xl">🏠</span>
+        <label for="upload-photo" class="nav-btn text-xl">➕
+            <input type="file" id="upload-photo" class="hidden" multiple accept="image/*" onchange="alert('อัปโหลดได้สูงสุด 6 รูป (ระบบจำลอง)')">
+        </label>
+        <span class="nav-btn text-xl text-gray-600">👤</span>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        function showPage(pageId) {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('feed-page').classList.add('hidden');
+            document.getElementById('chat-page').classList.add('hidden');
+            
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            if(pageId !== 'login-page') {
+                document.getElementById('main-nav').classList.remove('hidden');
+            } else {
+                document.getElementById('main-nav').classList.add('hidden');
+            }
+            window.scrollTo(0,0);
+        }
+
+        // ตั้งค่า Swiper ให้ปัดรูปได้
+        const swiper = new Swiper(".mySwiper", {
+            pagination: { el: ".swiper-pagination", clickable: true },
+        });
+    </script>
+</body>
+</html>
